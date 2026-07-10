@@ -1,0 +1,21 @@
+{
+  "name": "taye-backend-m4-microservices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "M4 - Advanced Microservices: shared DTOs, gateway aggregation, timeout/partial failure handling, containerization prep",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "start:products-service": "npm run start:dev --workspace=products-service",
+    "start:orders-service": "npm run start:dev --workspace=orders-service",
+    "start:gateway": "npm run start:dev --workspace=gateway",
+    "start:all": "concurrently -n products,orders,gateway -c blue,green,magenta \"npm:start:products-service\" \"npm:start:orders-service\" \"npm:start:gateway\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.5.3"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "shared-dto",
+  "version": "1.0.0",
+  "description": "Shared DTOs, interfaces, and message-pattern constants used by every service and the gateway",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.3"
+  }
+}

@@ -1,0 +1,52 @@
+version: '3.9'
+
+# NOTE: This is the M4 "containerization prep" draft — enough to prove the
+# three services build and talk to each other in containers. The polished,
+# final docker-compose stack (with Postgres/Redis/RabbitMQ, final README,
+# etc.) is M5 scope.
+
+services:
+  products-service:
+    build:
+      context: .
+      dockerfile: apps/products-service/Dockerfile
+    container_name: products_service
+    environment:
+      - PRODUCTS_SERVICE_HOST=0.0.0.0
+      - PRODUCTS_SERVICE_PORT=4001
+    networks:
+      - microservices_network
+
+  orders-service:
+    build:
+      context: .
+      dockerfile: apps/orders-service/Dockerfile
+    container_name: orders_service
+    environment:
+      - ORDERS_SERVICE_HOST=0.0.0.0
+      - ORDERS_SERVICE_PORT=4002
+    networks:
+      - microservices_network
+
+  gateway:
+    build:
+      context: .
+      dockerfile: apps/gateway/Dockerfile
+    container_name: gateway
+    ports:
+      - '3000:3000'
+    environment:
+      - GATEWAY_PORT=3000
+      - PRODUCTS_SERVICE_HOST=products-service
+      - PRODUCTS_SERVICE_PORT=4001
+      - ORDERS_SERVICE_HOST=orders-service
+      - ORDERS_SERVICE_PORT=4002
+    depends_on:
+      - products-service
+      - orders-service
+    networks:
+      - microservices_network
+
+networks:
+  microservices_network:
+    driver: bridge
